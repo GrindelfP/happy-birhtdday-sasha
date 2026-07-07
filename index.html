@@ -205,17 +205,52 @@
 <div class="wrap">
 
   <div class="hero">
-    <svg class="candle" viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="26" y="34" width="12" height="58" rx="3" fill="#e6c877" opacity="0.9"/>
-      <rect x="26" y="34" width="12" height="58" rx="3" stroke="#cda434" stroke-width="1"/>
-      <path d="M26 46 L38 46" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
-      <path d="M26 58 L38 58" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
-      <path d="M26 70 L38 70" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
-      <line x1="32" y1="34" x2="32" y2="22" stroke="#3a2c22" stroke-width="2"/>
-      <g class="flame">
-        <path d="M32 4 C 38 12, 40 18, 32 24 C 24 18, 26 12, 32 4 Z" fill="#f2a33e"/>
-        <path d="M32 10 C 35 15, 36 18, 32 22 C 28 18, 29 15, 32 10 Z" fill="#fbe08a"/>
+    <svg class="candle-cake" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 140px; height: auto; margin: 0 auto 28px; display: block;">
+      
+      <defs>
+        <g id="single-flame" class="flame">
+          <path d="M32 -16 C 38 -8, 40 -2, 32 4 C 24 -2, 26 -8, 32 -16 Z" fill="#f2a33e"/>
+          <path d="M32 -10 C 35 -5, 36 -2, 32 2 C 28 -2, 29 -5, 32 -10 Z" fill="#fbe08a"/>
+        </g>
+        
+        <g id="candle-body">
+          <rect x="0" y="12" width="12" height="58" rx="3" fill="#e6c877" opacity="0.9"/>
+          <rect x="0" y="12" width="12" height="58" rx="3" stroke="#cda434" stroke-width="1"/>
+          <path d="M0 24 L12 24" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
+          <path d="M0 36 L12 36" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
+          <path d="M0 48 L12 48" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
+          <line x1="6" y1="12" x2="6" y2="0" stroke="#3a2c22" stroke-width="2"/>
+        </g>
+      </defs>
+      
+      <rect x="10" y="90" width="140" height="70" rx="6" fill="#f2e8d5" stroke="#3c2a4d" stroke-width="2"/>
+      
+      <rect x="10" y="104" width="140" height="6" fill="#e6c877" opacity="0.6"/>
+      <rect x="10" y="118" width="140" height="8" fill="#cda434" opacity="0.4"/>
+      <rect x="10" y="134" width="140" height="6" fill="#e6c877" opacity="0.6"/>
+      <rect x="10" y="148" width="140" height="6" fill="#cda434" opacity="0.4"/>
+
+      <g transform="translate(38, 20)">
+        <use href="#candle-body"/>
+        <g transform="translate(-26, 0)">
+          <use href="#single-flame"/>
+        </g>
       </g>
+      
+      <g transform="translate(74, 20)">
+        <use href="#candle-body"/>
+        <g transform="translate(-26, 0)">
+          <use href="#single-flame"/>
+        </g>
+      </g>
+      
+      <g transform="translate(110, 20)">
+        <use href="#candle-body"/>
+        <g transform="translate(-26, 0)">
+          <use href="#single-flame"/>
+        </g>
+      </g>
+      
     </svg>
 
     <p class="eyebrow"></p>
