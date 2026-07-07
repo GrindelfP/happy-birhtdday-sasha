@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С днём рождения!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-deep: #241a35;
+    --ink-mid: #3c2a4d;
+    --gold: #cda434;
+    --gold-soft: #e6c877;
+    --paper: #faf5ea;
+    --paper-warm: #f2e8d5;
+    --rose: #c97b84;
+  }
+ 
+  * { box-sizing: border-box; }
+ 
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(160deg, var(--ink-deep) 0%, var(--ink-mid) 55%, #2c1f3d 100%);
+    color: var(--paper);
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+ 
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+ 
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 72px 0 40px;
+    text-align: center;
+    position: relative;
+  }
+ 
+  .candle {
+    width: 64px;
+    height: auto;
+    margin: 0 auto 28px;
+    display: block;
+  }
+ 
+  .flame {
+    transform-origin: 32px 20px;
+    animation: flicker 2.6s ease-in-out infinite;
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .flame { animation: none; }
+  }
+ 
+  @keyframes flicker {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25%      { transform: scale(1.08, 0.92) rotate(-4.5deg); }
+    50%      { transform: scale(0.93, 1.1) rotate(3deg); }
+    75%      { transform: scale(1.06, 0.95) rotate(-2deg); }
+  }
+ 
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--gold-soft);
+    margin: 0 0 14px;
+  }
+ 
+  h1.title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(38px, 7vw, 64px);
+    line-height: 1.08;
+    margin: 0;
+    color: var(--paper);
+    letter-spacing: 0.01em;
+  }
+ 
+  h1.title span {
+    color: var(--gold);
+    font-style: normal;
+  }
+ 
+  .divider {
+    width: 120px;
+    height: 1px;
+    margin: 34px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+ 
+  /* ---------- CARDS ---------- */
+  .card {
+    background: var(--paper);
+    color: var(--ink-deep);
+    border-radius: 18px;
+    padding: 40px 36px;
+    margin-top: 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    border: 1px solid rgba(205,164,52,0.25);
+  }
+ 
+  .card + .card { margin-top: 24px; }
+ 
+  .greeting-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: #3a2c22;
+  }
+ 
+  .greeting-text p {
+    margin: 0 0 1em;
+  }
+  .greeting-text p:last-child { margin-bottom: 0; }
+ 
+  /* ---------- MAP SECTION ---------- */
+  .section-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 10px;
+  }
+ 
+  .map-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #4a3b30;
+    margin: 0 0 22px;
+  }
+ 
+  .map-frame-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(60,42,45,0.15);
+    background: var(--paper-warm);
+  }
+ 
+  .map-frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+  }
+ 
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink-deep);
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--gold-soft), var(--gold));
+    box-shadow: 0 8px 20px rgba(205,164,52,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+ 
+  .map-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(205,164,52,0.45);
+  }
+ 
+  .map-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+ 
+  .map-link svg {
+    width: 15px;
+    height: 15px;
+  }
+ 
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(250,245,234,0.45);
+  }
+ 
+  @media (max-width: 480px) {
+    .card { padding: 28px 22px; border-radius: 14px; }
+    .map-frame-wrap iframe { height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <svg class="candle" viewBox="0 0 64 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="26" y="34" width="12" height="58" rx="3" fill="#e6c877" opacity="0.9"/>
+      <rect x="26" y="34" width="12" height="58" rx="3" stroke="#cda434" stroke-width="1"/>
+      <path d="M26 46 L38 46" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
+      <path d="M26 58 L38 58" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
+      <path d="M26 70 L38 70" stroke="#241a35" stroke-width="1.4" opacity="0.35"/>
+      <line x1="32" y1="34" x2="32" y2="22" stroke="#3a2c22" stroke-width="2"/>
+      <g class="flame">
+        <path d="M32 4 C 38 12, 40 18, 32 24 C 24 18, 26 12, 32 4 Z" fill="#f2a33e"/>
+        <path d="M32 10 C 35 15, 36 18, 32 22 C 28 18, 29 15, 32 10 Z" fill="#fbe08a"/>
+      </g>
+    </svg>
+
+    <p class="eyebrow"></p>
+    <h1 class="title">С днём <span>рождения</span>,<br>Саша!</h1>
+    <div class="divider"></div>
+  </div>
+
+  <div class="card">
+    <div class="greeting-text">
+      <p>Саша, добрый день!!!<br>
+      Будь смелее в этой жизни! Наслаждайся каждым днём!<br>
+      PS: Дерзай, лови момент!!</p>
+      <p>Брат мой любимый! Пусть в каждом твоём дне будет маленькая победа над пустотой и хаосом, "над несвоей судьбой"!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">Тур по Осло</p>
+    <p class="map-desc">
+      Это кастомная Google-карта - специально для тебя! На ней ты найдёшь тематические слои. На каждом - несколько интересных, на наш взгляд, мест, куда выбраться в свободное время, с Мариной или самому.
+    </p>
+
+    <div class="map-frame-wrap">
+      <iframe src="https://www.google.com/maps/d/embed?mid=1zVmdind6-LHrgzCqZL4ftjKNe4KZhbM&ehbc=2E312F" width="640" height="480" loading="lazy"></iframe>
+    </div>
+
+    <a class="map-link" href="https://www.google.com/maps/d/u/0/edit?mid=1zVmdind6-LHrgzCqZL4ftjKNe4KZhbM&usp=sharing" target="_blank" rel="noopener noreferrer">
+      Открыть карту целиком
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#241a35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <footer>С любовью и теплом от Иры и Гришки</footer>
+
+</div>
+
+</body>
+</html>
